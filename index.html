@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>MATHX — ذكي ومباشر</title>
+<link rel="stylesheet" href="style.css" />
+<!-- External libs -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.8.0/math.min.js"></script>
+<script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-grid">
+    <div class="brand">
+      <div class="logo">Mx</div>
+      <div class="title">
+        <h1>MATHX</h1>
+        <p class="subtitle">منصة رياضيات ذكية — تجربة تعليمية تفاعلية</p>
+      </div>
+    </div>
+    <div class="search-wrap">
+      <input id="globalSearch" placeholder="ابحث..." autocomplete="off" />
+      <button id="searchBtn">بحث</button>
+      <div id="searchHint">مدعوم بالحوسبة الذكية</div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="cards">
+    <article class="card card-purple">
+      <div class="card-icon">➗</div>
+      <h3>حل المعادلات</h3>
+      <p class="muted">خطية • تربيعية • تكعيبية • أنظمة معادلات — اختر النوع ثم أدخل المعادلة</p>
+      <div class="card-actions">
+        <select id="eqType">
+          <option value="linear">معادلة خطية</option>
+          <option value="quadratic">معادلة تربيعية</option>
+          <option value="cubic">معادلة تكعيبية</option>
+          <option value="system">نظام معادلات (فصل بسطر)</option>
+        </select>
+        <input id="eqInput" placeholder="مثال: 2x+3=7 أو x^2-5x+6=0" />
+        <button onclick="solveSelected()">حل</button>
+      </div>
+      <pre id="eqOutput" class="output"></pre>
+    </article>
+
+    <article class="card card-blue">
+      <div class="card-icon">📊</div>
+      <h3>التمثيل البياني</h3>
+      <p class="muted">اكتب دوال متعددة مفصولة بـ ; ثم اضغط رسم — مثال: x^2; 2*x+1</p>
+      <div class="card-actions">
+        <input id="graphInput" placeholder="مثال: x^2; 2*x+1" />
+        <button onclick="drawGraph()">رسم</button>
+        <button onclick="findIntersections()">إيجاد نقاط التقاطع</button>
+      </div>
+      <div id="graphDiv" class="graph"></div>
+      <pre id="intersections" class="output"></pre>
+    </article>
+
+    <article class="card card-pink">
+      <div class="card-icon">⌨️</div>
+      <h3>لوحة كتابة رياضية</h3>
+      <p class="muted">لوحة مفاتيح خاصة لإدخال رموز سريعة أثناء كتابة المعادلات أو الأوامر</p>
+      <div class="keyboard" id="kbd">
+        <!-- simple keyboard -->
+        <div class="row">
+          <button onclick="kbdInsert('x')">x</button>
+          <button onclick="kbdInsert('y')">y</button>
+          <button onclick="kbdInsert('pi')">π</button>
+          <button onclick="kbdInsert('^2')">^2</button>
+          <button onclick="kbdInsert('sqrt(')">√(</button>
+        </div>
+        <div class="row">
+          <button onclick="kbdInsert('+')">+</button>
+          <button onclick="kbdInsert('-')">-</button>
+          <button onclick="kbdInsert('*')">×</button>
+          <button onclick="kbdInsert('/')">÷</button>
+          <button onclick="kbdInsert('=')">=</button>
+        </div>
+        <div class="row">
+          <button onclick="kbdInsert('(')">(</button>
+          <button onclick="kbdInsert(')')">)</button>
+          <button onclick="kbdInsert(',')">,</button>
+          <button onclick="kbdInsert('^')">^</button>
+          <button onclick="kbdInsert(' ')">مسافة</button>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="info">
+    <h2>ملاحظات سريعة</h2>
+    <ul>
+      <li>خانة البحث في الأعلى تحاكي خدمة ذكية — عند النشر مع باكند يمكن ربطها بAPI لتكون إجابات ذكية كاملة.</li>
+      <li>يمكنك الآن كتابة معادلات، رسمها، وإيجاد تقاطعات بين دالتين أو أكثر.</li>
+      <li>للمساهمة بميزة OCR أو OpenAI يجب نشر المشروع وإضافة مفاتيح بيئة في المنصة المستضيفة.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div>© MATHX — مدرسة الشهيد زهاء الدين الحمود الثانوية للبنين</div>
+    <div>الفريق: عمرو الشريدة، أمير المومني، عباس ملوح، عبدالله أبو دلو، كرم أبو دلو، عمر</div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
